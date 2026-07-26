@@ -84,6 +84,8 @@ class SmartQRApp:
             ipady=8
         )
 
+        self.entry.bind("<Return>", lambda event: self.handle_generate())
+
         #choice
         self.open_url = tk.BooleanVar(value=True)
         self.copy_text = tk.BooleanVar(value=True)
@@ -178,7 +180,11 @@ class SmartQRApp:
             self.status.config(text="Website QR generated!")
         else:
             self.status.config(text="Text QR generated!")
-        self.entry.focus_set()
-        self.entry.bind("<Return>", lambda event: self.handle_generate())
+
+        try:
+            self.entry.focus_set()
+        except tk.TclError:
+            pass
+        
     def run(self):
         self.root.mainloop()    
