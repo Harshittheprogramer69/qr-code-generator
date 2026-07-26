@@ -78,5 +78,65 @@ class SmartQRApp:
             ipady=8
         )
 
+        #choice
+        self.open_url = tk.BooleanVar(value=True)
+        self.copy_text = tk.BooleanVar(value=True)
+
+        #open_checkbox
+        self.open_checkbox = tk.Checkbutton(
+            self.main_frame,
+            text="Open URL automatically",
+            variable=self.open_url,
+            bg="#1E1E1E",
+            fg="white",
+            selectcolor="#2D2D30",
+            activebackground="#1E1E1E",
+            activeforeground="white",
+            font=self.label_font
+        )
+
+        self.open_checkbox.pack(anchor="w")
+
+        #copy_checkbox
+        self.copy_checkbox = tk.Checkbutton(
+            self.main_frame,
+            text="Copy text to clipboard",
+            variable=self.copy_text,
+            bg="#1E1E1E",
+            fg="white",
+            selectcolor="#2D2D30",
+            activebackground="#1E1E1E",
+            activeforeground="white",
+            font=self.label_font
+        )
+
+        self.copy_checkbox.pack(anchor="w", pady=(0,20))
+        
+        #button
+        self.generate_button = tk.Button(
+            self.main_frame,
+            text="Generate QR Code",
+            font=("Segoe UI", 12, "bold"),
+            bg="#007ACC",
+            fg="white",
+            relief="flat",
+            cursor="hand2",
+            padx=20,
+            pady=10
+        )
+
+        self.generate_button.pack(pady=10)
+
+        #status bar
+        self.status = tk.Label(
+            self.main_frame,
+            text="Status : Ready",
+            bg="#1E1E1E",
+            fg="#BBBBBB",
+            font=("Segoe UI",9)
+        )
+
+        self.status.pack(side="bottom",anchor="w",pady=15)
+
     def run(self):
         self.root.mainloop()    
