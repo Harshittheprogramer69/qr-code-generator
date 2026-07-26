@@ -1,4 +1,8 @@
 {
-  "ExpandedNodes": [],
+  "ExpandedNodes": [
+    "",
+    "\\outputs"
+  ],
+  "SelectedNode": "\\requirements.txt",
   "PreviewInSolutionExplorer": false
 }

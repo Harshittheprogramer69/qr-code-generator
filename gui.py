@@ -178,7 +178,7 @@ class SmartQRApp:
             self.status.config(text="Website QR generated!")
         else:
             self.status.config(text="Text QR generated!")
+        self.entry.focus_set()
+        self.entry.bind("<Return>", lambda event: self.handle_generate())
     def run(self):
         self.root.mainloop()    
-        self.entry.focus()
-        self.entry.bind("<Return>", lambda event: self.handle_generate())
