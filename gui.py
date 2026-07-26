@@ -60,9 +60,9 @@ class SmartQRApp:
         #label
         self.input_label = tk.Label(
             self.main_frame,
-            text="Enter txt or URL",
+            text="Enter txt or Website URL",
             font=self.label_font,
-            bg="red",
+            bg="#1E1E1E",
             fg="white"
         )
 
@@ -174,7 +174,11 @@ class SmartQRApp:
                 text = "https://" + text
 
             webbrowser.open(text)
-        self.status.config(text="Status: QR generated successfully")
-
+        if is_url(text):
+            self.status.config(text="Website QR generated!")
+        else:
+            self.status.config(text="Text QR generated!")
     def run(self):
         self.root.mainloop()    
+        self.entry.focus()
+        self.entry.bind("<Return>", lambda event: self.handle_generate())
