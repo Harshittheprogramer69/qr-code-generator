@@ -1,4 +1,10 @@
 import tkinter as tk
+from qr_generator import generate_qr
+from utils import is_url,sanitize_filename
+import os
+import time
+import webbrowser
+import pyperclip
 
 
 class SmartQRApp:
@@ -54,9 +60,9 @@ class SmartQRApp:
         #label
         self.input_label = tk.Label(
             self.main_frame,
-            text="Enter Text or URL",
+            text="Enter txt or URL",
             font=self.label_font,
-            bg="#1E1E1E",
+            bg="red",
             fg="white"
         )
 
@@ -81,6 +87,7 @@ class SmartQRApp:
         #choice
         self.open_url = tk.BooleanVar(value=True)
         self.copy_text = tk.BooleanVar(value=True)
+
 
         #open_checkbox
         self.open_checkbox = tk.Checkbutton(
@@ -108,6 +115,7 @@ class SmartQRApp:
             activebackground="#1E1E1E",
             activeforeground="white",
             font=self.label_font
+
         )
 
         self.copy_checkbox.pack(anchor="w", pady=(0,20))
@@ -122,7 +130,8 @@ class SmartQRApp:
             relief="flat",
             cursor="hand2",
             padx=20,
-            pady=10
+            pady=10,
+            command=self.handle_generate
         )
 
         self.generate_button.pack(pady=10)
@@ -133,10 +142,39 @@ class SmartQRApp:
             text="Status : Ready",
             bg="#1E1E1E",
             fg="#BBBBBB",
-            font=("Segoe UI",9)
+            font=("Segoe UI",12)
         )
 
         self.status.pack(side="bottom",anchor="w",pady=15)
+
+    
+    def handle_generate(self):
+        text = self.entry.get().strip()
+
+        if not text:
+            self.status.config(text="Status: Please enter some text.")
+            return
+
+        self.status.config(text="Status: Generating QR...")
+
+        img = generate_qr(text)
+        os.makedirs("outputs", exist_ok=True)
+
+        filename = f"outputs/qr_{sanitize_filename(text)}_{int(time.time())}.png"
+
+        img.save(filename)
+        os.startfile(os.path.abspath(filename))
+
+        if self.copy_text.get():
+            pyperclip.copy(text)
+
+        if self.open_url.get() and is_url(text):
+            
+            if not text.startswith(("http://", "https://")):
+                text = "https://" + text
+
+            webbrowser.open(text)
+        self.status.config(text="Status: QR generated successfully")
 
     def run(self):
         self.root.mainloop()    
